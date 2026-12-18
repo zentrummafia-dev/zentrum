@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eeeeee">
   <title>ZENTRUM</title>
 
@@ -277,12 +277,12 @@
       .nav-left { padding-left: 39px; }
     }
     @media (max-width: 440px) {
-      .site-nav { position: relative; }
-      .nav-side { position: absolute; top: 100%; padding: 0; gap: 12px; height: 32px; }
-      .nav-left { left: 0; right: 50%; justify-content: flex-end; padding-right: 8px; }
-      .nav-right { left: 50%; right: 0; justify-content: flex-start; padding-left: 8px; }
-      .nav-link { font-size: 11px; }
-      .site-header.is-open::before { bottom: -32px; }
+      .site-nav { padding-inline: 30px; gap: 3px; grid-template-columns: minmax(0,1fr) clamp(36px, 12vw, 53px) minmax(0,1fr); }
+      .header-logo .wordmark img { width: 100%; }
+      .nav-side { position: static; height: auto; padding: 0; gap: 3px; align-self: center; flex-wrap: nowrap; }
+      .nav-link { font-size: clamp(7px, 2.15vw, 9.5px); letter-spacing: -.025em; padding: 12px 0; }
+      body:has(#site-header:not([hidden])) .language-switch { right: 3px; width: 25px; height: 23px; }
+      .site-header::before, .site-header.is-open::before { bottom: -6px; }
     }
 
     /* Compact lookbook spacing on narrow screens only. */
@@ -294,9 +294,23 @@
     @media (max-width: 440px) {
       #lookbook.page { padding-top: calc(var(--header-height) + 7px); }
       #lookbook #year-filters { margin-bottom: 7px; }
-      body:has(.site-header.is-open) #lookbook.page { padding-top: calc(var(--header-height) + 39px); }
+
     }
-</style>
+
+    /* Full-bleed password screen, including mobile Safari safe areas. */
+    #access:not([hidden]) {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      min-height: 100vh; min-height: 100dvh;
+      overflow: hidden;
+    }
+    #access .access-media { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #access .access-media img, #access .access-media video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      max-width: none; max-height: none; object-fit: cover; object-position: center;
+    }
+    body:has(#access:not([hidden])) { overflow: hidden; }
+
+  </style>
 </head>
 <body>
   <div class="language-switch" id="language-switch" role="group" aria-label="Sprache">
