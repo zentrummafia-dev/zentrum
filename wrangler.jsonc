@@ -1,0 +1,7 @@
+{
+  "name": "zentrum",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-22",
+  "assets": {"directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"]},
+  "ratelimits": [{"name":"SIGNUP_LIMIT","namespace_id":"8313501","simple":{"limit":3,"period":60}}]
+}
